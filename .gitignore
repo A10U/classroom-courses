@@ -1,0 +1,6 @@
+# Public repo: publish only the site files. Anything else dropped here (saved Classroom pages, class codes, slips) stays local.
+*
+!.gitignore
+!index.html
+!qr.jpg
+!test.js
