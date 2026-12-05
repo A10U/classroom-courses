@@ -3,48 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e1b4b">
 <title>คอร์สเรียน Google Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&display=swap">
 <style>
-  :root { color-scheme: light; }
-  body { margin: 0 auto; max-width: 34rem; padding: 1rem; font-family: system-ui, "Noto Sans Thai", sans-serif; line-height: 1.6; color: #1b1b1f; background: #fff; }
-  h1 { font-size: 1.5rem; line-height: 1.3; }
-  h2 { font-size: 1.15rem; margin-top: 2rem; }
-  fieldset { border: 1px solid #c9ccd3; border-radius: .5rem; margin: 0 0 1rem; padding: .5rem 1rem 1rem; }
-  legend { font-weight: 700; padding: 0 .25rem; }
-  label { display: block; padding: .4rem 0; }
-  input[type=text], textarea { box-sizing: border-box; width: 100%; font: inherit; padding: .5rem; border: 1px solid #8a8f98; border-radius: .4rem; }
-  input[type=checkbox] { width: 1.1rem; height: 1.1rem; margin: 0 .6rem 0 0; vertical-align: middle; }
-  .total { font-size: 1.3rem; }
-  img { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto; border: 1px solid #c9ccd3; }
+  :root { color-scheme: light; --ink: #1e1b4b; --muted: #5b5b78; --card: #fff; --line: #e4e4f0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-bottom: 7rem; }
+  body { margin: 0; padding-bottom: 7rem; font-family: Prompt, "Noto Sans Thai", system-ui, sans-serif; line-height: 1.6; color: var(--ink); background: #f4f4fb; }
+  header { padding: 3rem 1rem 5rem; text-align: center; color: #fff; background: radial-gradient(circle at 15% 20%, #7c3aed 0, transparent 45%), radial-gradient(circle at 85% 10%, #0ea5e9 0, transparent 40%), #1e1b4b; }
+  header h1 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1.3; }
+  header p { margin: 0; opacity: .9; }
+  .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .steps a { display: block; padding: .5rem 1rem; border-radius: 99px; color: #fff; text-decoration: none; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
+  main { max-width: 62rem; margin: -3rem auto 0; padding: 0 1rem; }
+  section { background: var(--card); border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 10px 30px rgba(30,27,75,.09); scroll-margin-top: 1rem; }
+  h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+  .hint { color: var(--muted); font-size: .92rem; }
+  #classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .tier { --accent: #7c3aed; border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: 1rem; padding: 1rem; }
+  .tier:nth-child(2) { --accent: #0284c7; }
+  .tier:nth-child(3) { --accent: #059669; }
+  .tier h3 { margin: 0; font-size: 1.05rem; }
+  .price { margin: .25rem 0 1rem; font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .price small { font-size: .9rem; font-weight: 400; color: var(--muted); }
+  .items { max-height: 22rem; overflow-y: auto; }
+  label.pick { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; padding: .7rem .85rem; border: 2px solid var(--line); border-radius: .75rem; cursor: pointer; }
+  label.pick:hover { border-color: var(--accent); }
+  label.pick:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, #fff); font-weight: 500; }
+  label.pick[hidden] { display: none; }
+  label.pick input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent); }
+  input[type=text], input[type=search], textarea { width: 100%; font: inherit; color: inherit; padding: .7rem .85rem; border: 2px solid var(--line); border-radius: .75rem; background: #fff; }
+  #search { margin-bottom: 1rem; }
+  .pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+  .pay section { margin: 0; }
+  .pay { margin-bottom: 1.25rem; }
+  img { display: block; width: 100%; max-width: 19rem; height: auto; margin: 0 auto 1rem; border-radius: 1rem; box-shadow: 0 8px 24px rgba(30,27,75,.18); }
   .center { text-align: center; }
-  .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  button, .button { box-sizing: border-box; min-height: 44px; padding: .5rem 1rem; border: 0; border-radius: .5rem; font: inherit; font-weight: 700; background: #14416b; color: #fff; text-decoration: none; cursor: pointer; }
-  button:disabled { background: #8a8f98; cursor: default; }
-  .line { background: #067a36; }
+  button, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1.25rem; border: 0; border-radius: 99px; font: inherit; font-weight: 500; color: #fff; background: #4f46e5; text-decoration: none; cursor: pointer; }
+  button:disabled { background: #9b9bb0; cursor: default; }
+  .button.line { background: #067a36; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .actions > * { flex: 1 1 10rem; }
+  .bar { position: fixed; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem max(1rem, calc((100% - 60rem) / 2)); color: #fff; background: var(--ink); box-shadow: 0 -6px 20px rgba(30,27,75,.25); }
+  .bar strong { font-size: 1.5rem; }
+  .bar span { display: block; font-size: .85rem; opacity: .8; }
 </style>
 </head>
 <body>
-<h1>คอร์สเรียนผ่าน Google Classroom</h1>
-<p>เลือก class → โอนเงินตามยอดผ่าน QR → แจ้งทาง LINE พร้อมสลิป</p>
-
-<h2>1. เลือก class ที่ต้องการเรียน</h2>
-<noscript><p>กรุณาเปิดใช้ JavaScript หรือสอบถาม class และราคาทาง LINE ก่อนโอนเงิน</p></noscript>
-<div id="classes"></div>
-<p>ไม่แน่ใจว่า class อยู่กลุ่มราคาไหน ให้สอบถามทาง LINE ก่อนโอน</p>
-<p class="total">ยอดโอน <strong id="total">0</strong> บาท</p>
-
-<h2>2. สแกน QR เพื่อโอนเงิน</h2>
-<img src="qr.jpg" width="830" height="1209" alt="QR พร้อมเพย์สำหรับโอนเงิน ชื่อบัญชี นาย สุวรรณ มนัสปิยะ">
-<p class="center"><a href="qr.jpg" download="promptpay-qr.jpg">บันทึกรูป QR</a></p>
-<p>ถ้าใช้มือถือเครื่องเดียว ให้บันทึกรูปแล้วเลือกจากแอปธนาคาร กรอกยอดโอนเอง และตรวจชื่อผู้รับให้ตรงกับในรูปก่อนยืนยัน</p>
-
-<h2>3. แจ้งทาง LINE</h2>
-<textarea id="message" rows="7" readonly aria-label="ข้อความสำหรับแจ้งทาง LINE" placeholder="เลือก class ก่อน แล้วข้อความจะขึ้นที่นี่"></textarea>
-<p class="actions">
-  <button type="button" id="copy">คัดลอกข้อความ</button>
-  <a class="button line" href="https://line.me/ti/p/~wizardmath" target="_blank" rel="noopener">เปิด LINE: wizardmath</a>
-</p>
-<p id="status" role="status"></p>
+<header>
+  <h1>คอร์สเรียนผ่าน Google Classroom</h1>
+  <p>เลือกคอร์สที่ใช่ โอนง่ายผ่าน QR แล้วแจ้งทาง LINE</p>
+  <ol class="steps">
+    <li><a href="#choose">1. เลือก class</a></li>
+    <li><a href="#pay">2. โอนเงิน</a></li>
+    <li><a href="#notify">3. แจ้ง LINE</a></li>
+  </ol>
+</header>
+<main>
+  <section id="choose">
+    <h2>1. เลือก class ที่ต้องการเรียน</h2>
+    <noscript><p>กรุณาเปิดใช้ JavaScript หรือสอบถาม class และราคาทาง LINE ก่อนโอนเงิน</p></noscript>
+    <input type="search" id="search" placeholder="ค้นหาชื่อ class" aria-label="ค้นหาชื่อ class" hidden>
+    <div id="classes"></div>
+    <p class="hint">ไม่แน่ใจว่า class อยู่กลุ่มราคาไหน ให้สอบถามทาง LINE ก่อนโอน</p>
+  </section>
+  <div class="pay">
+    <section id="pay">
+      <h2>2. สแกน QR เพื่อโอนเงิน</h2>
+      <img src="qr.jpg" width="830" height="1209" alt="QR พร้อมเพย์สำหรับโอนเงิน ชื่อบัญชี นาย สุวรรณ มนัสปิยะ">
+      <p class="center"><a class="button" href="qr.jpg" download="promptpay-qr.jpg">บันทึกรูป QR</a></p>
+      <p class="hint">ใช้มือถือเครื่องเดียว: บันทึกรูปแล้วเลือกจากแอปธนาคาร กรอกยอดโอนเอง และตรวจชื่อผู้รับให้ตรงกับในรูปก่อนยืนยัน</p>
+    </section>
+    <section id="notify">
+      <h2>3. แจ้งทาง LINE พร้อมสลิป</h2>
+      <p><textarea id="message" rows="9" readonly aria-label="ข้อความสำหรับแจ้งทาง LINE" placeholder="เลือก class ก่อน แล้วข้อความจะขึ้นที่นี่"></textarea></p>
+      <div class="actions">
+        <button type="button" id="copy">คัดลอกข้อความ</button>
+        <a class="button line" href="https://line.me/ti/p/~wizardmath" target="_blank" rel="noopener">เปิด LINE: wizardmath</a>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+</main>
+<div class="bar">
+  <div aria-live="polite"><span id="count">ยังไม่ได้เลือก class</span>ยอดโอน <strong id="total">0</strong> บาท</div>
+  <a class="button" href="#pay">ชำระเงิน</a>
+</div>
 
 <script>
 // <logic>
@@ -74,10 +121,13 @@ function summarize(orders) {
 const $ = (id) => document.getElementById(id);
 
 for (const tier of TIERS) {
-  const set = document.createElement('fieldset');
-  const legend = document.createElement('legend');
-  legend.textContent = `${tier.name}: ${baht(tier.price)} บาท / class`;
-  set.append(legend);
+  const card = document.createElement('div');
+  card.className = 'tier';
+  card.setAttribute('role', 'group');
+  card.setAttribute('aria-label', tier.name);
+  card.innerHTML = '<h3></h3><p class="price"></p><div class="items"></div>';
+  card.querySelector('h3').textContent = tier.name;
+  card.querySelector('.price').innerHTML = `${baht(tier.price)} <small>บาท / class</small>`;
 
   for (const name of tier.classes.length ? tier.classes : [null]) {
     const label = document.createElement('label');
@@ -86,15 +136,17 @@ for (const tier of TIERS) {
     input.dataset.price = tier.price;
     if (name === null) {
       input.type = 'text';
+      input.placeholder = 'ชื่อ class';
       label.append('พิมพ์ชื่อ class ที่ต้องการ', input);
     } else {
+      label.className = 'pick';
       input.type = 'checkbox';
       input.value = name;
       label.append(input, name);
     }
-    set.append(label);
+    card.querySelector('.items').append(label);
   }
-  $('classes').append(set);
+  $('classes').append(card);
 }
 
 function update() {
@@ -102,12 +154,21 @@ function update() {
     .filter((i) => i.type === 'text' || i.checked)
     .map((i) => ({ group: i.dataset.group, name: i.value, price: Number(i.dataset.price) }));
   const { total, message } = summarize(orders);
+  const count = orders.filter((o) => o.name.trim()).length;
+  $('count').textContent = count ? `เลือกแล้ว ${count} class` : 'ยังไม่ได้เลือก class';
   $('total').textContent = baht(total);
   $('message').value = message;
   $('copy').disabled = !message;
   $('status').textContent = '';
 }
 
+$('search').hidden = TIERS.reduce((n, t) => n + t.classes.length, 0) < 8;
+$('search').addEventListener('input', () => {
+  const term = $('search').value.trim().toLowerCase();
+  for (const label of document.querySelectorAll('label.pick')) {
+    label.hidden = !label.textContent.toLowerCase().includes(term);
+  }
+});
 $('classes').addEventListener('input', update);
 $('copy').addEventListener('click', async () => {
   try {
