@@ -26,4 +26,7 @@ assert.deepStrictEqual(LEVELS, ['ประถมต้น', 'ประถมป�
 for (const [name, level] of TIERS.flatMap((t) => t.classes)) {
   assert.ok(name && LEVELS.includes(level), `no level: ${name}`);
 }
+const all = TIERS.flatMap((t) => t.classes.map(([name]) => name));
+assert.strictEqual(all.length, 60);
+assert.strictEqual(new Set(all).size, all.length, 'duplicate class name');
 console.log('ok');
