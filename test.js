@@ -29,4 +29,6 @@ for (const [name, level] of TIERS.flatMap((t) => t.classes)) {
 const all = TIERS.flatMap((t) => t.classes.map(([name]) => name));
 assert.strictEqual(all.length, 60);
 assert.strictEqual(new Set(all).size, all.length, 'duplicate class name');
+// classes named with a leading '-' have fewer than 10 clips and are not for sale
+assert.deepStrictEqual(all.filter((n) => n.trim().startsWith('-')), []);
 console.log('ok');
