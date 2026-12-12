@@ -31,4 +31,6 @@ assert.strictEqual(all.length, 60);
 assert.strictEqual(new Set(all).size, all.length, 'duplicate class name');
 // classes named with a leading '-' have fewer than 10 clips and are not for sale
 assert.deepStrictEqual(all.filter((n) => n.trim().startsWith('-')), []);
+// view counter: same GoatCounter site as learn-with-Math-Wizard, loaded async so a blocked tracker never breaks the page
+assert.match(html, /<script[^>]*data-goatcounter="https:\/\/learnmathwizard\.goatcounter\.com\/count"[^>]*async[^>]*src="https:\/\/gc\.zgo\.at\/count\.js"/);
 console.log('ok');
