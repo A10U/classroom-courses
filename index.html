@@ -53,6 +53,15 @@
   .bar { position: fixed; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem max(1rem, calc((100% - 60rem) / 2)); color: #fff; background: var(--ink); box-shadow: 0 -6px 20px rgba(30,27,75,.25); }
   .bar strong { font-size: 1.5rem; }
   .bar span { display: block; font-size: .85rem; opacity: .8; }
+  .samples { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; margin-top: 1rem; }
+  #sample-levels { display: flex; flex-direction: column; gap: .4rem; }
+  #sample-levels button { justify-content: flex-start; min-height: 44px; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: .75rem; text-align: left; }
+  #sample-levels button[aria-pressed=true] { color: #fff; background: var(--ink); border-color: var(--ink); }
+  #sample-list { margin: 0; padding: 0; list-style: none; max-height: 26rem; overflow-y: auto; }
+  #sample-list li + li { border-top: 1px solid var(--line); }
+  #sample-list a { display: flex; align-items: center; gap: .75rem; padding: .5rem .25rem; color: inherit; text-decoration: none; }
+  #sample-list img { flex: none; width: 6rem; max-width: none; margin: 0; border-radius: .5rem; box-shadow: none; aspect-ratio: 16 / 9; object-fit: cover; }
+  @media (max-width: 600px) { .samples { grid-template-columns: 1fr; } #sample-levels { flex-direction: row; flex-wrap: wrap; } }
 </style>
 </head>
 <body>
@@ -73,6 +82,14 @@
     <div id="levels" role="group" aria-label="กรองตามระดับชั้น"></div>
     <div id="classes"></div>
     <p class="hint">ไม่แน่ใจว่า class อยู่กลุ่มราคาไหน ให้สอบถามทาง LINE ก่อนโอน</p>
+  </section>
+  <section id="samples">
+    <h2>ลองดูตัวอย่างการสอน</h2>
+    <p class="hint">คลิปตัวอย่างจากช่อง YouTube Math wizard by Dr. Suwan เปิดดูได้ฟรี แยกตามระดับชั้น</p>
+    <div class="samples">
+      <div id="sample-levels" role="group" aria-label="เลือกระดับชั้นของตัวอย่าง"></div>
+      <ul id="sample-list"></ul>
+    </div>
   </section>
   <div class="pay">
     <section id="pay">
@@ -140,6 +157,116 @@ const TIERS = [
     ["ข้อสอบสมาคมคณิตศาสตร์ปี 2568", "รวมข้อสอบ/อื่นๆ"],
     ["IMC", "รวมข้อสอบ/อื่นๆ"],
     ["Kangaroo 2015", "รวมข้อสอบ/อื่นๆ"],
+    ["เอกสารประกอบแนวมหิดลวิทยานุสรณ์ ชุดที่ 2", "มัธยมต้น"],
+    ["SASMO 2015 Secondary 2", "มัธยมต้น"],
+    ["SASMO 2014", "รวมข้อสอบ/อื่นๆ"],
+    ["EMIC 2022", "ประถมปลาย"],
+    ["A-Level ชุดที่ 6", "มัธยมปลาย"],
+    ["สพฐ. ประถมปลาย ปี 2565", "ประถมปลาย"],
+    ["JMC 2009", "มัธยมต้น"],
+    ["SASMO 2020", "รวมข้อสอบ/อื่นๆ"],
+    ["EMIC 2021", "ประถมปลาย"],
+    ["สิรินธร ปี 2561 ตอน 2", "รวมข้อสอบ/อื่นๆ"],
+    ["Olympiad 7", "มัธยมปลาย"],
+    ["สพฐ. มัธยมต้น รอบที่ 1 ชุดที่ 7 ปี 2556-2557", "มัธยมต้น"],
+    ["JMC 2008", "มัธยมต้น"],
+    ["ราชภัฏพระนคร ประถมปีที่ 3-4 เล่มที่ 14", "ประถมต้น"],
+    ["สพฐ. ประถมปลาย ปี 2559-2560", "ประถมปลาย"],
+    ["JMC 2007", "มัธยมต้น"],
+    ["ข้อสอบสมาคมคณิตศาสตร์ มัธยมศึกษาตอนปลาย ปี 2546", "มัธยมปลาย"],
+    ["สพฐ. มัธยมต้น รอบที่ 1 ชุดที่ 10", "มัธยมต้น"],
+    ["สิรินธร ปี 2561", "รวมข้อสอบ/อื่นๆ"],
+    ["A-Level ชุดที่ 5", "มัธยมปลาย"],
+    ["ราชภัฏพระนคร 59", "รวมข้อสอบ/อื่นๆ"],
+    ["ข้อสอบสมาคมคณิตศาสตร์ประถมปลายปี 2540", "ประถมปลาย"],
+    ["JMC 2006", "มัธยมต้น"],
+    ["IMSO 2014", "ประถมปลาย"],
+    ["สมาคมคณิตศาสตร์มัธยมปลายปี 2567", "มัธยมปลาย"],
+    ["โจทย์มัธยมต้นและปลายเพื่อการแข่งขัน(แถม)", "รวมข้อสอบ/อื่นๆ"],
+    ["ราชภัฏพระนคร 58", "รวมข้อสอบ/อื่นๆ"],
+    ["สมาคมคณิตม.ต้น ประจำปีการศึกษา 2567", "มัธยมต้น"],
+    ["IMSO 2017", "ประถมปลาย"],
+    ["IJSO 2569", "มัธยมต้น"],
+    ["JMC 2004", "มัธยมต้น"],
+    ["ข้อสอบสมาคมคณิตศาสตร์ประถมปลายปี 67 ชุดที่ 29 ตอนที่ 1,2,3", "ประถมปลาย"],
+    ["JMC 2003", "มัธยมต้น"],
+    ["สมาคมคณิตม.ต้น ประจำปีการศึกษา 2560", "มัธยมต้น"],
+    ["IMSO 2009", "ประถมปลาย"],
+    ["JMC 2002", "มัธยมต้น"],
+    ["สมาคมคณิตศาสตร์มัธยมปลายปี 2542", "มัธยมปลาย"],
+    ["ข้อสอบสมาคมคณิตศาสตร์ประถมปลายปี 56 ชุดที่ 18", "ประถมปลาย"],
+    ["สอวน. ปี 50", "มัธยมปลาย"],
+    ["JMC 2001", "มัธยมต้น"],
+    ["A-Level ชุดที่ 4", "มัธยมปลาย"],
+    ["ASMOPSS ประถม 4 ปี 68", "ประถมปลาย"],
+    ["สมาคมคณิตม.ต้น ประจำปีการศึกษา 2561", "มัธยมต้น"],
+    ["IMSO 2018", "ประถมปลาย"],
+    ["JMC 2000", "มัธยมต้น"],
+    ["ราชภัฏพระนคร", "รวมข้อสอบ/อื่นๆ"],
+    ["สอวน. ปี 54", "มัธยมปลาย"],
+    ["JMC 1999", "มัธยมต้น"],
+    ["JMC 2025", "มัธยมต้น"],
+    ["สมาคมคณิตม.ต้น ประจำปีการศึกษา 2566", "มัธยมต้น"],
+    ["ข้อสอบแข่งขัน สสวท. ป.6 รอบที่ 1 ชุดที่ 3 ปี 2545", "ประถมปลาย"],
+    ["JMC 2024", "มัธยมต้น"],
+    ["ประจำปี 2562 (TEDET)", "รวมข้อสอบ/อื่นๆ"],
+    ["ประจำปี 2563 (TEDET)", "รวมข้อสอบ/อื่นๆ"],
+    ["ประถมปลาย สสวท. รอบที่ 1 ปี 60", "ประถมปลาย"],
+    ["สอวน. ปี 57", "มัธยมปลาย"],
+    ["JMC 2023", "มัธยมต้น"],
+    ["A-Level ชุดที่ 3", "มัธยมปลาย"],
+    ["JMC 2022", "มัธยมต้น"],
+    ["สมาคมคณิตม.ต้น ประจำปีการศึกษา 2556", "มัธยมต้น"],
+    ["สพฐประถมปลายVersion 1 ปี 2553", "ประถมปลาย"],
+    ["สสวทประถมปลาย รอบ 2 ชุดที่ 1", "ประถมปลาย"],
+    ["สอวน ปี 61", "มัธยมปลาย"],
+    ["JMC 2021", "มัธยมต้น"],
+    ["PAT1 TCAS ชุดที่7", "มัธยมปลาย"],
+    ["ประจำปี 2565 (TEDET)", "รวมข้อสอบ/อื่นๆ"],
+    ["JMC 2020", "มัธยมต้น"],
+    ["เอกสารประกอบแนวมหิดลวิทยานุสรณ์ ชุดที่ 1", "มัธยมต้น"],
+    ["สพฐประถมปลายVersion 1 ปี 2560-2561", "ประถมปลาย"],
+    ["สอวน ปี 2564", "มัธยมปลาย"],
+    ["JMC 2019", "มัธยมต้น"],
+    ["JMC 2018", "มัธยมต้น"],
+    ["ข้อสอบสมาคมคณิตศาสตร์ มัธยมศึกษาตอนปลายปี 2562", "มัธยมปลาย"],
+    ["ประจำปี 2567 (TEDET)", "รวมข้อสอบ/อื่นๆ"],
+    ["สพฐม.ต้นรอบ1 ชุดที่ 14 ประจำปี พ.ศ. 2562", "มัธยมต้น"],
+    ["JMC 2017", "มัธยมต้น"],
+    ["สิรินธรมัธยมปลาย ตอนที่ 2 ข้อสอบปี 2559", "มัธยมปลาย"],
+    ["ประจำปี 2568 (TEDET)", "รวมข้อสอบ/อื่นๆ"],
+    ["เอกสารประกอบการสอนสอวน ปี 2551", "มัธยมปลาย"],
+    ["JMC 2016", "มัธยมต้น"],
+    ["สิรินธรมัธยมปลาย ตอนที่ 1 ข้อสอบปี 2559", "มัธยมปลาย"],
+    ["Olympiad 5 ชุดที่ 1", "รวมข้อสอบ/อื่นๆ"],
+    ["ข้อสอบแข่งขันคณิตศาสตร์ ม.ต้น ประจำปีการศึกษา 2555", "มัธยมต้น"],
+    ["IMSO Essay Problems ปี 2012", "ประถมปลาย"],
+    ["JMC 2015", "มัธยมต้น"],
+    ["IMSO Short Answer PROBLEMS 2009", "ประถมปลาย"],
+    ["สพฐม.ต้นรอบ1 แบบทดสอบคณิตศาสตร์ ระดับช่วงชั้นที่ 3 (ชั้นมัธยมปีที่ 1 - 3) ชุดที่ 15ประจำปี พ.ศ. 2563", "มัธยมต้น"],
+    ["เอกสารประกอบการสอนสอวน ปี65", "มัธยมปลาย"],
+    ["A-level ชุดที่ 1", "มัธยมปลาย"],
+    ["Math Wizard – ประถมปลาย – ธ.ค. 2025", "ประถมปลาย"],
+    ["Math Wizard – รวมข้อสอบ/อื่นๆ – ธ.ค. 2025", "รวมข้อสอบ/อื่นๆ"],
+    ["Math Wizard – ประถมปลาย – ม.ค. 2026", "ประถมปลาย"],
+    ["Math Wizard – มัธยมต้น – ม.ค. 2026", "มัธยมต้น"],
+    ["Math Wizard – มัธยมปลาย – ม.ค. 2026", "มัธยมปลาย"],
+    ["Math Wizard – รวมข้อสอบ/อื่นๆ – ม.ค. 2026", "รวมข้อสอบ/อื่นๆ"],
+    ["Math Wizard – ประถมปลาย – ก.พ. 2026", "ประถมปลาย"],
+    ["Math Wizard – มัธยมต้น – ก.พ. 2026", "มัธยมต้น"],
+    ["Math Wizard – มัธยมปลาย – ก.พ. 2026", "มัธยมปลาย"],
+    ["Math Wizard – รวมข้อสอบ/อื่นๆ – ก.พ. 2026", "รวมข้อสอบ/อื่นๆ"],
+    ["Math Wizard – ประถมปลาย – มี.ค. 2026", "ประถมปลาย"],
+    ["Math Wizard – มัธยมต้น – มี.ค. 2026", "มัธยมต้น"],
+    ["Math Wizard – มัธยมปลาย – มี.ค. 2026", "มัธยมปลาย"],
+    ["Math Wizard – รวมข้อสอบ/อื่นๆ – มี.ค. 2026", "รวมข้อสอบ/อื่นๆ"],
+    ["Math Wizard – ประถมปลาย – เม.ย. 2026", "ประถมปลาย"],
+    ["Math Wizard – มัธยมต้น – เม.ย. 2026", "มัธยมต้น"],
+    ["Math Wizard – มัธยมปลาย – เม.ย. 2026", "มัธยมปลาย"],
+    ["Math Wizard – รวมข้อสอบ/อื่นๆ – เม.ย. 2026", "รวมข้อสอบ/อื่นๆ"],
+    ["Math Wizard – ประถมต้น – พ.ค. 2026", "ประถมต้น"],
+    ["Math Wizard – ประถมปลาย – พ.ค. 2026", "ประถมปลาย"],
+    ["Math Wizard – มัธยมต้น – พ.ค. 2026", "มัธยมต้น"],
     ["Math Wizard – มัธยมปลาย – พ.ค. 2026", "มัธยมปลาย"],
     ["Math Wizard – รวมข้อสอบ/อื่นๆ – พ.ค. 2026", "รวมข้อสอบ/อื่นๆ"],
     ["Math Wizard – ประถมปลาย – มิ.ย. 2026", "ประถมปลาย"],
@@ -173,6 +300,13 @@ const TIERS = [
   ] },
 ];
 
+const SAMPLES = [
+  ['ประถมต้น', [['nM--i6yA7Iw','TEDET ปี 2568 ข้อ 6'],['Mwrt67RRGcg','TEDET ปี 2568 ข้อ 5'],['SJE9820SG9g','TEDET ปี 2568 ข้อ 1-4'],['FUkWtLN51-o','KIDS BEE 2024 ข้อ 3'],['qzoC6ejELfk','KIDS BEE 2024 ข้อ 2'],['ZyLvjG9MfSo','KIDS BEE 2024 ข้อ 1']]],
+  ['ประถมปลาย', [['H62chQSHIpo','สสวท. ป.6 รอบ 1 ชุด 3 ปี 2545 ข้อ 19'],['AibRIwdsn5M','สสวท. ป.6 รอบ 1 ชุด 3 ปี 2545 ข้อ 18'],['Won3ucG9NJo','สพฐ. ประถมปลาย ปี 2560-2561 ข้อ 5'],['eJZUxDkCFBQ','สพฐ. ประถมปลาย ปี 2560-2561 ข้อ 4'],['WbPu7z8zQB4','สพฐ. ประถมปลาย ปี 2560-2561 ข้อ 3'],['JO_X0JK4SN4','สพฐ. ประถมปลาย ปี 2560-2561 ข้อ 1-2'],['aWwaHH40Il8','PLK ปี 2550 ชุด 2 ข้อ 262'],['MK1s1UbTSrs','Kangaroo 2015 ข้อ 30'],['rmjRiutRe-c','Kangaroo 2013 ข้อ 13']]],
+  ['มัธยมต้น', [['xV-A7YOaLqk','สิรินธร ม.ต้น ปี 2556 ข้อ 25'],['2Q8L0uAWyLA','สิรินธร ม.ต้น ปี 2556 ข้อ 6'],['10aX_TYwpx8','สมาคมคณิตศาสตร์ ม.ต้น ปี 2568 ข้อ 32'],['l6dp2PFkfWY','สมาคมคณิตศาสตร์ ม.ต้น ปี 2568 ข้อ 23']]],
+  ['มัธยมปลาย', [['V0YueuZ4bQA','สิรินธร ม.ปลาย ปี 2559 ข้อ 5'],['FzElEpdfmms','สิรินธร ม.ปลาย ปี 2559 ข้อ 4'],['t4JOzq4eAFI','สิรินธร ม.ปลาย ปี 2559 ข้อ 3'],['oVpyjNNZe-Y','สิรินธร ม.ปลาย ปี 2559 ข้อ 2'],['7cJu9aWLJ6U','สิรินธร ม.ปลาย ปี 2559 ข้อ 1'],['-jP-QB_o-vQ','PAT1-TCAS ข้อ 18'],['lKj0C80Rddg','PAT1-TCAS ข้อ 11'],['foqbqstxa8I','โจทย์ ม.ต้น-ม.ปลาย ข้อ 279'],['4PNbeZ5dA7k','โจทย์ ม.ต้น-ม.ปลาย ข้อ 270']]],
+  ['รวมข้อสอบ/อื่นๆ', [['SrXVIciJoPo','สอวน. ปี 2561 ข้อ 17'],['mwQAN3pxtVE','สอวน. ปี 2561 ข้อ 16'],['mwCE5oHCZjU','สอวน. ปี 2564 ข้อ 30'],['YdVK9TI1nts','สอวน. ปี 2564 ข้อ 29'],['R9LRn5l-B-0','สอวน. ปี 2568 ข้อ 27']]],
+];
 const baht = (n) => n.toLocaleString('en-US');
 
 function summarize(orders, email = '') {
@@ -220,6 +354,32 @@ for (const tier of TIERS) {
   }
   $('classes').append(card);
 }
+
+function showSamples(level) {
+  for (const b of $('sample-levels').children) b.setAttribute('aria-pressed', String(b.textContent === level));
+  $('sample-list').replaceChildren(...SAMPLES.find(([l]) => l === level)[1].map(([id, title]) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `https://www.youtube.com/watch?v=${id}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const img = document.createElement('img');
+    img.src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+    img.alt = '';
+    img.loading = 'lazy';
+    a.append(img, title);
+    li.append(a);
+    return li;
+  }));
+}
+for (const [level] of SAMPLES) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = level;
+  button.addEventListener('click', () => showSamples(level));
+  $('sample-levels').append(button);
+}
+showSamples(SAMPLES[0][0]);
 
 function update() {
   const orders = [...$('classes').querySelectorAll('input')]

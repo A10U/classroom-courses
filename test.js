@@ -2,7 +2,7 @@
 const assert = require('assert');
 const html = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
 const logic = html.match(/\/\/ <logic>([\s\S]*?)\/\/ <\/logic>/)[1];
-const { TIERS, LEVELS, summarize } = new Function(logic + 'return { TIERS, LEVELS, summarize };')();
+const { TIERS, LEVELS, SAMPLES, summarize } = new Function(logic + 'return { TIERS, LEVELS, SAMPLES, summarize };')();
 
 assert.deepStrictEqual(TIERS.map(t => t.price), [6000, 3000, 800]);
 assert.deepStrictEqual(summarize([]), { total: 0, message: '' });
@@ -27,10 +27,16 @@ for (const [name, level] of TIERS.flatMap((t) => t.classes)) {
   assert.ok(name && LEVELS.includes(level), `no level: ${name}`);
 }
 const all = TIERS.flatMap((t) => t.classes.map(([name]) => name));
-assert.strictEqual(all.length, 60);
+assert.strictEqual(all.length, 170);
 assert.strictEqual(new Set(all).size, all.length, 'duplicate class name');
 // classes named with a leading '-' have fewer than 10 clips and are not for sale
 assert.deepStrictEqual(all.filter((n) => n.trim().startsWith('-')), []);
 // view counter: same GoatCounter site as learn-with-Math-Wizard, loaded async so a blocked tracker never breaks the page
 assert.match(html, /<script[^>]*data-goatcounter="https:\/\/learnmathwizard\.goatcounter\.com\/count"[^>]*async[^>]*src="https:\/\/gc\.zgo\.at\/count\.js"/);
+// sample videos: every level has some, ids look like YouTube ids and are not repeated
+assert.deepStrictEqual(SAMPLES.map(([level]) => level), LEVELS);
+const vids = SAMPLES.flatMap(([, v]) => v);
+for (const [id, title] of vids) assert.ok(/^[\w-]{11}$/.test(id) && title.trim(), `bad sample: ${id}`);
+assert.ok(SAMPLES.every(([, v]) => v.length > 0));
+assert.strictEqual(new Set(vids.map(([id]) => id)).size, vids.length, 'duplicate sample video');
 console.log('ok');
