@@ -43,4 +43,8 @@ assert.strictEqual(new Set(vids.map(([id]) => id)).size, vids.length, 'duplicate
 assert.match(html, /<a[^>]*href="https:\/\/a10u\.github\.io\/learn-with-Math-Wizard\/"[^>]*target="_blank"[^>]*rel="noopener"/);
 // header shortcuts reach the samples and game sections
 for (const id of ['samples', 'game']) assert.ok(html.includes(`<a href="#${id}">`) && html.includes(`id="${id}"`), `no shortcut: ${id}`);
+// order and LINE-click events carry no personal data and tolerate a blocked tracker
+assert.ok(html.includes("window.goatcounter?.count?.({ path, event: true })"));
+assert.ok(html.includes("track(`classroom/order/${$('total')") && html.includes("track('classroom/line-click')"));
+assert.ok(!/track\([^)]*email/.test(html), 'email must never be tracked');
 console.log('ok');

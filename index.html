@@ -113,7 +113,7 @@
       <p><textarea id="message" rows="9" readonly aria-label="ข้อความสำหรับแจ้งทาง LINE" placeholder="เลือก class ก่อน แล้วข้อความจะขึ้นที่นี่"></textarea></p>
       <div class="actions">
         <button type="button" id="copy">คัดลอกข้อความ</button>
-        <a class="button line" href="https://line.me/ti/p/~wizardmath" target="_blank" rel="noopener">เปิด LINE: wizardmath</a>
+        <a class="button line" id="line" href="https://line.me/ti/p/~wizardmath" target="_blank" rel="noopener">เปิด LINE: wizardmath</a>
       </div>
       <p id="status" role="status"></p>
     </section>
@@ -429,7 +429,10 @@ for (const level of ['', ...LEVELS]) {
 $('search').addEventListener('input', applyFilter);
 $('classes').addEventListener('input', update);
 $('email').addEventListener('input', update);
+// anonymous counts only (no email or class names): goatcounter is absent when the tracker is blocked
+const track = (path) => window.goatcounter?.count?.({ path, event: true });
 $('copy').addEventListener('click', async () => {
+  track(`classroom/order/${$('total').textContent.replace(/,/g, '')}`);
   try {
     await navigator.clipboard.writeText($('message').value);
     $('status').textContent = 'คัดลอกแล้ว เปิด LINE แล้ววางข้อความ พร้อมแนบสลิป';
@@ -438,6 +441,7 @@ $('copy').addEventListener('click', async () => {
     $('status').textContent = 'คัดลอกอัตโนมัติไม่ได้ กรุณาคัดลอกข้อความในกล่องด้วยตัวเอง';
   }
 });
+$('line').addEventListener('click', () => track('classroom/line-click'));
 update();
 </script>
 <script data-goatcounter="https://learnmathwizard.goatcounter.com/count"
