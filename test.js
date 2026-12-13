@@ -39,4 +39,8 @@ const vids = SAMPLES.flatMap(([, v]) => v);
 for (const [id, title] of vids) assert.ok(/^[\w-]{11}$/.test(id) && title.trim(), `bad sample: ${id}`);
 assert.ok(SAMPLES.every(([, v]) => v.length > 0));
 assert.strictEqual(new Set(vids.map(([id]) => id)).size, vids.length, 'duplicate sample video');
+// free game promo links to the Math Wizard Quest site and opens safely in a new tab
+assert.match(html, /<a[^>]*href="https:\/\/a10u\.github\.io\/learn-with-Math-Wizard\/"[^>]*target="_blank"[^>]*rel="noopener"/);
+// header shortcuts reach the samples and game sections
+for (const id of ['samples', 'game']) assert.ok(html.includes(`<a href="#${id}">`) && html.includes(`id="${id}"`), `no shortcut: ${id}`);
 console.log('ok');
