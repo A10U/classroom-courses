@@ -4,7 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1e1b4b">
-<title>คอร์สเรียน Google Classroom</title>
+<title>คอร์สคณิตออนไลน์ผ่าน Google Classroom | Math Wizard by Dr. Suwan</title>
+<meta name="description" content="เรียนคณิตศาสตร์กับ ดร.สุวรรณ ตั้งแต่ประถมถึงมัธยมปลาย เลือกคอร์สตามระดับชั้น ฝึกโจทย์สอบแข่งขัน และดูตัวอย่างการสอนฟรี">
+<link rel="canonical" href="https://a10u.github.io/classroom-courses/">
+<link rel="image_src" href="https://a10u.github.io/classroom-courses/promo/classroom-share.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="promo/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="Math Wizard by Dr. Suwan">
+<meta property="og:url" content="https://a10u.github.io/classroom-courses/">
+<meta property="og:title" content="คอร์สคณิตออนไลน์ผ่าน Google Classroom | Math Wizard">
+<meta property="og:description" content="เรียนคณิตศาสตร์กับ ดร.สุวรรณ ตั้งแต่ประถมถึงมัธยมปลาย เลือกคอร์สตามระดับชั้น ฝึกโจทย์สอบแข่งขัน และดูตัวอย่างการสอนฟรี">
+<meta property="og:image" content="https://a10u.github.io/classroom-courses/promo/classroom-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ดร.สุวรรณกับนักเรียน Math Wizard และคอร์สคณิตออนไลน์ผ่าน Google Classroom">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คอร์สคณิตออนไลน์ผ่าน Google Classroom | Math Wizard">
+<meta name="twitter:description" content="เรียนคณิตศาสตร์กับ ดร.สุวรรณ ตั้งแต่ประถมถึงมัธยมปลาย เลือกคอร์สตามระดับชั้น ฝึกโจทย์สอบแข่งขัน และดูตัวอย่างการสอนฟรี">
+<meta name="twitter:image" content="https://a10u.github.io/classroom-courses/promo/classroom-share.jpg">
+<meta name="twitter:image:alt" content="ดร.สุวรรณกับนักเรียน Math Wizard และคอร์สคณิตออนไลน์ผ่าน Google Classroom">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&display=swap">
@@ -13,16 +33,21 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-bottom: 7rem; }
   body { margin: 0; padding-bottom: 7rem; font-family: Prompt, "Noto Sans Thai", system-ui, sans-serif; line-height: 1.6; color: var(--ink); background: #f4f4fb; }
-  header { padding: 3rem 1rem 5rem; text-align: center; color: #fff; background: radial-gradient(circle at 15% 20%, #7c3aed 0, transparent 45%), radial-gradient(circle at 85% 10%, #0ea5e9 0, transparent 40%), #1e1b4b; }
-  header h1 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1.3; }
-  header p { margin: 0; opacity: .9; }
-  .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  header { padding: 1.5rem 1rem 4.5rem; text-align: center; color: #fff; background: radial-gradient(ellipse at top left, #5434a8, transparent 60%), radial-gradient(ellipse at top right, #145a88, transparent 60%), #171c45; }
+  .hero { display: grid; grid-template-columns: 2.49fr 1fr; gap: 1rem; max-width: 60rem; margin: auto; align-items: center; }
+  .intro { grid-column: 1 / -1; }
+  header h1 { margin: 0 0 .25rem; font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.3; text-wrap: balance; }
+  header h1 span { color: #ffcf62; white-space: nowrap; }
+  header p { margin: 0; color: #e5eaff; text-wrap: balance; }
+  .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
   .steps a { display: block; padding: .5rem 1rem; border-radius: 99px; color: #fff; text-decoration: none; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
+  .steps a:hover, .steps a:focus-visible { background: rgba(255,255,255,.25); }
+  .steps li:first-child a { color: var(--ink); background: #ffcf62; font-weight: 500; }
   main { max-width: 62rem; margin: -3rem auto 0; padding: 0 1rem; }
   section { background: var(--card); border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 10px 30px rgba(30,27,75,.09); scroll-margin-top: 1rem; }
   h2 { margin: 0 0 1rem; font-size: 1.25rem; }
   .hint { color: var(--muted); font-size: .92rem; }
-  #classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  #classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
   .tier { --accent: #7c3aed; border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: 1rem; padding: 1rem; }
   .tier:nth-child(2) { --accent: #0284c7; }
   .tier:nth-child(3) { --accent: #059669; }
@@ -40,10 +65,11 @@
   #levels { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
   #levels button { min-height: 44px; color: var(--ink); background: #fff; border: 2px solid var(--line); }
   #levels button[aria-pressed=true] { color: #fff; background: var(--ink); border-color: var(--ink); }
-  .pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+  .pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.25rem; }
   .pay section { margin: 0; }
   .pay { margin-bottom: 1.25rem; }
-  img { display: block; width: 100%; max-width: 19rem; height: auto; margin: 0 auto 1rem; border-radius: 1rem; box-shadow: 0 8px 24px rgba(30,27,75,.18); }
+  img { display: block; width: 100%; height: auto; }
+  #pay img { max-width: 19rem; margin: 0 auto 1rem; border-radius: 1rem; box-shadow: 0 8px 24px rgba(30,27,75,.18); }
   .center { text-align: center; }
   button, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1.25rem; border: 0; border-radius: 99px; font: inherit; font-weight: 500; color: #fff; background: #4f46e5; text-decoration: none; cursor: pointer; }
   button:disabled { background: #9b9bb0; cursor: default; }
@@ -60,25 +86,71 @@
   #sample-list { margin: 0; padding: 0; list-style: none; max-height: 26rem; overflow-y: auto; }
   #sample-list li + li { border-top: 1px solid var(--line); }
   #sample-list a { display: flex; align-items: center; gap: .75rem; padding: .5rem .25rem; color: inherit; text-decoration: none; }
-  #sample-list img { flex: none; width: 6rem; max-width: none; margin: 0; border-radius: .5rem; box-shadow: none; aspect-ratio: 16 / 9; object-fit: cover; }
-  @media (max-width: 600px) { .samples { grid-template-columns: 1fr; } #sample-levels { flex-direction: row; flex-wrap: wrap; } }
+  #sample-list img { flex: none; width: 6rem; border-radius: .5rem; aspect-ratio: 16 / 9; object-fit: cover; }
+  .photo { display: block; min-width: 0; min-height: 0; padding: 0; overflow: hidden; cursor: zoom-in; background: transparent; border-radius: 1rem; }
+  .hero .photo { box-shadow: 0 0 0 1px #ffffff40, 0 8px 24px #080d2433; }
+  .photo:hover { outline: 3px solid #ffcf62; }
+  .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .gallery-heading h2 { margin: 0; }
+  .gallery-heading a { color: #4338ca; font-size: .92rem; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+  .gallery img { height: 100%; object-fit: cover; object-position: center top; }
+  .gallery .photo { aspect-ratio: 1; }
+  .gallery .wide { grid-column: span 2; aspect-ratio: 1.7; }
+  #viewer { border: 0; padding: 0; background: transparent; color: #fff; max-width: 94vw; max-height: 94dvh; }
+  #viewer::backdrop { background: #080b21ed; }
+  #viewer img { width: 94vw; height: min(80dvh, 94dvh - 4rem); object-fit: contain; touch-action: pan-y pinch-zoom; }
+  .viewer-controls { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: .75rem; }
+  .viewer-controls button { padding: .5rem 1rem; background: #ffffff25; }
+  body:has(#viewer[open]) { overflow: hidden; }
+  #game { display: grid; grid-template-columns: 32% 1fr; gap: 1.5rem; align-items: center; }
+  #game img { border-radius: 1rem; }
+  @media (max-width: 800px) {
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 27rem; margin-inline: auto; gap: .4rem; }
+    .steps a { font-size: clamp(.8rem, 3.7vw, .95rem); padding: .6rem .1rem; }
+  }
+  @media (max-width: 600px) {
+    header { padding-top: 1rem; }
+    .hero { grid-template-columns: 1fr 30%; gap: .875rem; }
+    .hero .photo:first-child { grid-column: 1 / -1; }
+    .intro { grid-area: 2 / 1; text-align: left; }
+    header h1 { font-size: clamp(1rem, 5.25vw, 1.6rem); }
+    header p { font-size: .85rem; }
+    section { padding: 1rem; }
+    h2 { font-size: 1.1rem; }
+    .gallery { grid-template-columns: 1fr 1fr; gap: .5rem; }
+    #game { grid-template-columns: 1fr; gap: 1rem; }
+    .samples { grid-template-columns: 1fr; }
+    #sample-levels { flex-direction: row; flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>คอร์สเรียนผ่าน Google Classroom</h1>
-  <p>เลือกคอร์สที่ใช่ โอนง่ายผ่าน QR แล้วแจ้งทาง LINE</p>
+  <div class="hero">
+    <button type="button" class="photo">
+      <img src="promo/math-wizard.webp" width="1920" height="770" fetchpriority="high" alt="สถาบันสอนคณิตศาสตร์ Math Wizard ดร.สุวรรณและนักเรียนเหรียญโอลิมปิก">
+    </button>
+    <button type="button" class="photo">
+      <img src="promo/classroom.webp" width="1080" height="1080" alt="ดูโปสเตอร์คอร์ส Google Classroom พร้อมราคาและวิธีสมัครเรียน">
+    </button>
+    <div class="intro">
+      <h1>เรียนคณิตออนไลน์ผ่าน <span>Google Classroom</span></h1>
+      <p>เรียนกับ ดร.สุวรรณ ตั้งแต่ประถมถึงมัธยมปลาย ดูคลิปย้อนหลังได้ทุกเวลา</p>
+    </div>
+  </div>
   <ol class="steps">
-    <li><a href="#choose">1. เลือก class</a></li>
+    <li><a href="#choose">1. เลือกคอร์ส</a></li>
     <li><a href="#pay">2. โอนเงิน</a></li>
     <li><a href="#notify">3. แจ้ง LINE</a></li>
-    <li><a href="#samples">ดูตัวอย่างการสอน</a></li>
+    <li><a href="#samples">คลิปตัวอย่าง</a></li>
+    <li><a href="#gallery">ผลงานนักเรียน</a></li>
     <li><a href="#game">เล่นเกมฟรี</a></li>
   </ol>
 </header>
 <main>
   <section id="choose">
-    <h2>1. เลือก class ที่ต้องการเรียน</h2>
+    <h2>1. เลือกคอร์สที่ต้องการเรียน</h2>
     <noscript><p>กรุณาเปิดใช้ JavaScript หรือสอบถาม class และราคาทาง LINE ก่อนโอนเงิน</p></noscript>
     <input type="search" id="search" placeholder="ค้นหาชื่อ class" aria-label="ค้นหาชื่อ class" hidden>
     <div id="levels" role="group" aria-label="กรองตามระดับชั้น"></div>
@@ -93,15 +165,44 @@
       <ul id="sample-list"></ul>
     </div>
   </section>
+  <section id="gallery">
+    <div class="gallery-heading">
+      <h2>ผู้สอนและผลงานนักเรียน</h2>
+      <a href="https://www.facebook.com/profile.php?id=61585477977024" target="_blank" rel="noopener">ดูเพิ่มเติมที่ Math Wizard บน Facebook ↗</a>
+    </div>
+    <div class="gallery">
+      <button type="button" class="photo">
+        <img loading="lazy" src="promo/teacher.webp" width="837" height="810" alt="ดร.สุวรรณและบรรยากาศในห้องเรียน Math Wizard">
+      </button>
+      <button type="button" class="photo">
+        <img loading="lazy" src="promo/imo-medals.webp" width="523" height="582" alt="นักเรียนผู้ได้รับเหรียญเงินและเหรียญทอง IMO">
+      </button>
+      <button type="button" class="photo">
+        <img loading="lazy" src="promo/imo-gold.webp" width="568" height="622" alt="ดร.สุวรรณกับนักเรียนผู้ได้รับเหรียญทอง IMO">
+      </button>
+      <button type="button" class="photo">
+        <img loading="lazy" src="promo/tmo-bronze.webp" width="800" height="697" alt="ดร.สุวรรณกับนักเรียนผู้ได้รับเหรียญทองแดง TMO">
+      </button>
+      <button type="button" class="photo wide">
+        <img loading="lazy" src="promo/tmo-gold.webp" width="960" height="541" alt="ดร.สุวรรณกับนักเรียนผู้ได้รับเหรียญทอง TMO">
+      </button>
+      <button type="button" class="photo wide">
+        <img loading="lazy" src="promo/students.webp" width="700" height="468" alt="ดร.สุวรรณแสดงความยินดีกับนักเรียนสองคนที่ได้รับเหรียญรางวัล">
+      </button>
+    </div>
+  </section>
   <section id="game">
-    <h2>เล่นเกมคณิตศาสตร์ฟรี</h2>
-    <p><strong>Math Wizard Quest</strong> เกมคณิตศาสตร์ ป.1–6 เล่นฟรีบนเว็บ ไม่ต้องสมัคร ฝึกบวก ลบ คูณ หาร เศษส่วน และฝึกเขียนตามเส้นประ ให้ลูกลองเล่นก่อนตัดสินใจเรียนได้เลย</p>
-    <p><a class="button" href="https://a10u.github.io/learn-with-Math-Wizard/" target="_blank" rel="noopener">เล่นเกมฟรีเลย</a></p>
+    <img loading="lazy" src="promo/wizard.webp" width="720" height="526" alt="พ่อมดน้อยกับหนูมีปีกในห้องสมุด">
+    <div>
+      <h2>เล่นเกมคณิตศาสตร์ฟรี</h2>
+      <p><strong>Math Wizard Quest</strong> เกมคณิตศาสตร์ ป.1–6 เล่นฟรีบนเว็บ ไม่ต้องสมัคร ฝึกบวก ลบ คูณ หาร เศษส่วน และฝึกเขียนตามเส้นประ ให้ลูกลองเล่นก่อนตัดสินใจเรียนได้เลย</p>
+      <a class="button" href="https://a10u.github.io/learn-with-Math-Wizard/" target="_blank" rel="noopener">เล่นเกมฟรีเลย</a>
+    </div>
   </section>
   <div class="pay">
     <section id="pay">
       <h2>2. สแกน QR เพื่อโอนเงิน</h2>
-      <img src="qr.jpg" width="830" height="1209" alt="QR พร้อมเพย์สำหรับโอนเงิน ชื่อบัญชี นาย สุวรรณ มนัสปิยะ">
+      <img src="qr.jpg" width="830" height="1209" loading="lazy" alt="QR พร้อมเพย์สำหรับโอนเงิน ชื่อบัญชี นาย สุวรรณ มนัสปิยะ">
       <p class="center"><a class="button" href="qr.jpg" download="promptpay-qr.jpg">บันทึกรูป QR</a></p>
       <p class="hint">ใช้มือถือเครื่องเดียว: บันทึกรูปแล้วเลือกจากแอปธนาคาร กรอกยอดโอนเอง และตรวจชื่อผู้รับให้ตรงกับในรูปก่อนยืนยัน</p>
     </section>
@@ -119,6 +220,14 @@
     </section>
   </div>
 </main>
+<dialog id="viewer" aria-label="ภาพจาก Math Wizard">
+  <div class="viewer-controls">
+    <button type="button" id="previous" aria-label="ภาพก่อนหน้า">←</button>
+    <span id="photo-count" aria-live="polite"></span>
+    <button type="button" id="next" aria-label="ภาพถัดไป">→</button>
+    <button type="button" id="close-viewer" autofocus>ปิด</button>
+  </div>
+</dialog>
 <div class="bar">
   <div aria-live="polite"><span id="count">ยังไม่ได้เลือก class</span>ยอดโอน <strong id="total">0</strong> บาท</div>
   <a class="button" href="#pay">ชำระเงิน</a>
@@ -331,6 +440,41 @@ function summarize(orders, email = '') {
 // </logic>
 
 const $ = (id) => document.getElementById(id);
+
+const photos = document.querySelectorAll('.photo');
+const viewer = $('viewer');
+const fullPhoto = new Image();
+viewer.prepend(fullPhoto);
+let currentPhoto = 0;
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+  const image = photos[currentPhoto].querySelector('img');
+  fullPhoto.src = image.src;
+  fullPhoto.alt = image.alt;
+  $('photo-count').textContent = `${currentPhoto + 1} / ${photos.length}`;
+}
+photos.forEach((button, index) => button.addEventListener('click', () => {
+  showPhoto(index);
+  viewer.showModal();
+}));
+$('previous').addEventListener('click', () => showPhoto(currentPhoto - 1));
+$('next').addEventListener('click', () => showPhoto(currentPhoto + 1));
+$('close-viewer').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+  if (e.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+});
+let swipeStart;
+fullPhoto.addEventListener('touchstart', e => {
+  swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+});
+fullPhoto.addEventListener('touchend', e => {
+  if (!swipeStart || window.visualViewport?.scale > 1) return;
+  const dx = e.changedTouches[0].clientX - swipeStart.clientX;
+  const dy = e.changedTouches[0].clientY - swipeStart.clientY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showPhoto(currentPhoto + (dx < 0 ? 1 : -1));
+});
 
 for (const tier of TIERS) {
   const card = document.createElement('div');

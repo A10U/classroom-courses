@@ -1,6 +1,7 @@
 // run: node test.js
 const assert = require('assert');
-const html = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+const fs = require('fs');
+const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
 const logic = html.match(/\/\/ <logic>([\s\S]*?)\/\/ <\/logic>/)[1];
 const { TIERS, LEVELS, SAMPLES, summarize } = new Function(logic + 'return { TIERS, LEVELS, SAMPLES, summarize };')();
 
@@ -31,6 +32,32 @@ assert.strictEqual(all.length, 170);
 assert.strictEqual(new Set(all).size, all.length, 'duplicate class name');
 // classes named with a leading '-' have fewer than 10 clips and are not for sale
 assert.deepStrictEqual(all.filter((n) => n.trim().startsWith('-')), []);
+// Link previews must work from the static HTML, including for apps that use the first image.
+const site = 'https://a10u.github.io/classroom-courses/';
+const preview = 'promo/classroom-share.jpg';
+function attributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/\s([\w-]+)\s*=\s*(["'])(.*?)\2/gs)]
+    .map(([, key, , value]) => [key, value]));
+}
+const head = html.split('</head>')[0];
+const links = head.match(/<link\b[^>]*>/g).map(attributes);
+assert.strictEqual(links.find(link => link.rel === 'canonical')?.href, site);
+const meta = head.match(/<meta\b[^>]*>/g).map(attributes);
+for (const [key, value] of Object.entries({
+  'og:image': site + preview, 'og:image:width': '1200', 'og:image:height': '630',
+  'twitter:image': site + preview, 'twitter:card': 'summary_large_image',
+})) {
+  const values = meta.filter(m => (m.property || m.name) === key).map(m => m.content);
+  assert.deepStrictEqual(values, [value], key);
+}
+const images = html.match(/<img\b[^>]*>/g);
+assert.ok(html.match(/<header\b[\s\S]*?<\/header>/)[0].includes(images[0]));
+assert.strictEqual(attributes(images[0]).src, 'promo/math-wizard.webp');
+const pay = html.match(/<section\b[^>]*\sid=["']pay["'][^>]*>[\s\S]*?<\/section>/)[0];
+assert.match(pay, /<img\b[^>]*\ssrc=["']qr\.jpg["']/);
+for (const src of [preview, ...images.map(tag => attributes(tag).src)]) {
+  if (src.startsWith('promo/')) assert.ok(fs.statSync(__dirname + '/' + src).size > 0, src);
+}
 // view counter: same GoatCounter site as learn-with-Math-Wizard, loaded async so a blocked tracker never breaks the page
 assert.match(html, /<script[^>]*data-goatcounter="https:\/\/learnmathwizard\.goatcounter\.com\/count"[^>]*async[^>]*src="https:\/\/gc\.zgo\.at\/count\.js"/);
 // sample videos: every level has some, ids look like YouTube ids and are not repeated
