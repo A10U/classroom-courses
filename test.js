@@ -22,14 +22,32 @@ assert.strictEqual(r.message, [
   'อีเมล Google ที่ใช้เรียน: student@gmail.com',
   '(แนบสลิปโอนเงิน)',
 ].join('\n'));
-// every listed class must be reachable through the level filter
+// Every class needs a level and its own standalone YouTube preview.
 assert.deepStrictEqual(LEVELS, ['ประถมต้น', 'ประถมปลาย', 'มัธยมต้น', 'มัธยมปลาย', 'รวมข้อสอบ/อื่นๆ']);
-for (const [name, level] of TIERS.flatMap((t) => t.classes)) {
+const classes = TIERS.flatMap(t => t.classes);
+const previewIds = new Set();
+for (const [name, level, videoId] of classes) {
   assert.ok(name && LEVELS.includes(level), `no level: ${name}`);
+  assert.match(videoId, /^[\w-]{11}$/, `missing or invalid preview: ${name}`);
+  assert.ok(!previewIds.has(videoId), `duplicate class preview: ${name}`);
+  previewIds.add(videoId);
 }
-const all = TIERS.flatMap((t) => t.classes.map(([name]) => name));
-assert.strictEqual(all.length, 170);
+const all = classes.map(([name]) => name);
+assert.deepStrictEqual(TIERS.map(t => t.classes.length), [5, 10, 161]);
 assert.strictEqual(new Set(all).size, all.length, 'duplicate class name');
+const collection = TIERS.find(t => t.name === 'Collection');
+assert.strictEqual(collection.price, 3000);
+assert.ok(collection.classes.some(([name, level]) => name === 'สอวน. Collection 2' && level === 'มัธยมปลาย'));
+const standard = TIERS.find(t => t.price === 800);
+for (const name of [
+  'สพฐ. ม.ต้น รอบที่ 1 ชุดที่ 9 ปี 2556-2557',
+  'ข้อสอบสมาคมคณิต MATH - ENG ระดับประถมศึกษาปีที่ 5',
+  'ข้อสอบสมาคมคณิตศาสตร์ มัธยมศึกษาตอนปลาย ปี 2545',
+  'A-Level',
+  'PLK ปี 2550 ชุดที่ 2',
+]) {
+  assert.ok(standard.classes.some(([course]) => course === name), `missing 800 baht class: ${name}`);
+}
 // classes named with a leading '-' have fewer than 10 clips and are not for sale
 assert.deepStrictEqual(all.filter((n) => n.trim().startsWith('-')), []);
 // Link previews must work from the static HTML, including for apps that use the first image.
